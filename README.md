@@ -1,5 +1,9 @@
 # EX-NO14-HASH-ALGORITHM
 
+### Name: M.Vetrivel
+### Register Number: 212225040487
+### Date: 03-12-1016
+
 ## AIM:
 To implement HASH ALGORITHM
 
@@ -27,9 +31,48 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+void computeSimpleHash(const char *message, unsigned char *hash) {
+    unsigned char temp = 0;
+    for (int i = 0; message[i] != '\0'; i++) {
+        temp = temp ^ message[i];
+        temp += message[i];
+    }
+    *hash = temp;
+}
+
+int main() {
+    char message[256];
+    unsigned char hash;
+    char receivedHash[3];
+    printf("Enter the message: ");
+    scanf("%255s", message);
+    computeSimpleHash(message, &hash);
+    printf("Computed Hash (in hex): %02x\n", hash);
+    printf("Enter the received hash (in hex): ");
+    scanf("%2s", receivedHash);
+    unsigned int receivedHashValue;
+    sscanf(receivedHash, "%02x", &receivedHashValue);
+    if (hash == receivedHashValue) {
+        printf("Hash verification successful. Message is unchanged.\n");
+    } else {
+        printf("Hash verification failed. Message has been altered.\n");
+    }
+    return 0;
+}
+```
 
 
 ## Output:
+
+<img width="736" height="187" alt="Screenshot 2026-12-03 090457" src="https://github.com/user-attachments/assets/2ae46916-4e12-4b12-944d-801e61185426" />
+
+
+<img width="735" height="207" alt="Screenshot 2026-12-03 090518" src="https://github.com/user-attachments/assets/73d12acc-7ff1-4649-a035-a2cb0a8327fa" />
+
 
 ## Result:
 The program is executed successfully.
